@@ -66,14 +66,14 @@ Success exits with 0; invalid arguments or a refused copy exit with 2. No existi
 
 ## Package availability
 
-The CLI package is @uyghurcommunity/create v0.2.0. **npm registry publication is deferred.** Run the source checkout directly, or install the versioned GitHub release archive after that release is available:
+The CLI package is [`@uyghurcommunity/create`](https://www.npmjs.com/package/@uyghurcommunity/create) v0.2.0 on npm:
 
 ~~~sh
-npm install --global https://github.com/UyghurCommunity/uyghur-starters/releases/download/v0.2.0/uyghurcommunity-create-0.2.0.tgz
+npm install --global @uyghurcommunity/create
 create-uyghur --template portfolio --dir ./my-portfolio
 ~~~
 
-No npm registry install is claimed. The package includes all four complete templates and the six UI block snapshots.
+You can also run it from a source checkout. The package includes all four complete templates and the six UI block snapshots.
 
 ## Install a UI block · UI بۆلىكىنى قاچىلاش
 
