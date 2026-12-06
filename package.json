@@ -1,6 +1,6 @@
 {
   "name": "@uyghurcommunity/create",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Four Uyghur RTL website starters and six source-based UI blocks with a safe offline installer.",
   "type": "module",
   "license": "MIT",
