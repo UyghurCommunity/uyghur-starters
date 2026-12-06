@@ -96,7 +96,7 @@ UI snapshots are bundled JSON files in `registry/`, with `registry:block` items 
 - Keep labels, visible focus, semantic controls, and the lang/dir attributes when changing layouts.
 - Each template has its own README, source files, license, package.json, and local server. It does not import gallery files or another template.
 
-All Uyghur UI text uses **ALKATIP Basma**, loaded from the user-specified external WOFF2/WOFF/TTF URLs at db.onlinewebfonts.com. No font binary is distributed. System fonts take over when the font cannot load. English and code keep their own font stacks; code includes Basma as a fallback for Uyghur characters.
+The website uses **ALKATIP Basma** Regular and Bold through the shared [Uyghur Fonts](https://uyghurcommunity.github.io/uyghur-fonts/) stylesheets, which use an installed copy or the files at `db.onlinewebfonts.com`. The open-license Noto Naskh Arabic from the same project is the next fallback, before system fonts. The templates keep their own ALKATIP Basma declaration so a downloaded site works on its own. No font binary is distributed. System fonts take over when the font cannot load. English and code keep their own font stacks; code includes Basma as a fallback for Uyghur characters.
 
 Original SVG motifs are decorative digital illustrations inspired by embroidery geometry. They do not claim to reproduce a documented traditional motif. A visible Uyghur pause/play control stops decorative motion; reduced-motion preferences take priority from first paint. Motion also pauses when the page is hidden or the motif is outside the viewport. There are no animation frame loops or timers. Without JavaScript, explanatory content and sample fallback cards remain visible; search, routing, and dialogs require JavaScript.
 
