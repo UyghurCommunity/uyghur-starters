@@ -1,4 +1,4 @@
-import { el, announcement, loadData, showLoadError } from './ui.js';
+import { el, announcement, loadData, showLoadError, icon } from './ui.js';
 const grid = document.getElementById('project-grid');
 const filters = document.getElementById('category-filters');
 const dialog = document.getElementById('project-dialog');
@@ -14,8 +14,8 @@ function render() {
   const matches=projects.filter((project) => category === 'all' || project.category === category);
   grid.replaceChildren(...matches.map((project) => {
     const card=el('article',undefined,'card');
-    const art=el('div',project.symbol,'card-art'); art.setAttribute('aria-hidden','true');
-    const button=el('button','تەپسىلاتنى كۆرۈش ↗','button'); button.type='button'; button.setAttribute('aria-label',project.title + ' — تەپسىلاتنى كۆرۈش');
+    const art=el('div',undefined,'card-art'); art.setAttribute('aria-hidden','true'); art.append(icon(project.icon));
+    const button=el('button','تەپسىلاتنى كۆرۈش','button'); button.append(icon('arrow-left')); button.type='button'; button.setAttribute('aria-label',project.title + ' — تەپسىلاتنى كۆرۈش');
     button.addEventListener('click',() => openProject(project)); button.style.marginTop='22px'; button.style.alignSelf='start';
     card.append(art,el('span',project.category + ' / ئۈلگە','tag'),el('h3',project.title),el('p',project.summary),button); return card;
   }));

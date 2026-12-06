@@ -26,8 +26,12 @@ for (const template of TEMPLATES) test('copies complete independent ' + template
   assert.equal(result.status,0,result.stderr);
   assert.match(result.stdout,/node server\.mjs/);
   const output=path.join(cwd,'nested/my-site');
-  for (const file of ['index.html','app.js','ui.js','style.css','data.json','server.mjs','package.json','README.md','LICENSE','.nojekyll']) {
-    assert.equal(await readFile(path.join(output,file),'utf8'),await readFile(path.join(root,'templates',template,file),'utf8'),file);
+  const expected=await readdir(path.join(root,'templates',template),{recursive:true,withFileTypes:true});
+  const files=expected.filter((entry) => entry.isFile()).map((entry) => path.relative(path.join(root,'templates',template),path.join(entry.parentPath ?? entry.path,entry.name))).sort();
+  for (const file of ['index.html','app.js','ui.js','style.css','data.json','server.mjs','package.json','README.md','LICENSE','.nojekyll','assets/icons/LICENSE']) assert.ok(files.includes(file),file);
+  assert.ok(files.some((file) => /^assets\/icons\/[a-z0-9-]+\.svg$/.test(file)),'icons bundled');
+  for (const file of files) {
+    assert.deepEqual(await readFile(path.join(output,file)),await readFile(path.join(root,'templates',template,file)),file);
   }
   const manifest=JSON.parse(await readFile(path.join(output,'package.json'),'utf8'));
   assert.equal(manifest.private,true); assert.equal(manifest.scripts.start,'node server.mjs');
