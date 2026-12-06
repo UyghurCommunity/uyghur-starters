@@ -31,7 +31,7 @@ test('UI CLI lists six blocks, retains four template choices, and refuses mixed 
 for (const component of UI_COMPONENTS) test(`installs a complete verified ${component} block from bundled files without dependencies`, async (t) => {
   const cwd = await temp(t), block = await readBlock(component);
   const result = await installUI({ component, dir: `./nested/${component}`, cwd });
-  assert.equal(result.component, component); assert.equal(result.version, '0.4.0'); assert.equal(result.files, block.files.length);
+  assert.equal(result.component, component); assert.equal(result.version, '0.4.1'); assert.equal(result.files, block.files.length);
   for (const file of block.files) {
     const installed = await readFile(path.join(result.directory, ...file.path.split('/')), 'utf8');
     assert.equal(installed, file.content, file.path); assert.equal(hash(installed), file.sha256);

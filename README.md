@@ -66,7 +66,7 @@ Success exits with 0; invalid arguments or a refused copy exit with 2. No existi
 
 ## Package availability
 
-The CLI package is [`@uyghurcommunity/create`](https://www.npmjs.com/package/@uyghurcommunity/create) v0.2.0 on npm:
+The CLI package is [`@uyghurcommunity/create`](https://www.npmjs.com/package/@uyghurcommunity/create) v0.2.1 on npm:
 
 ~~~sh
 npm install --global @uyghurcommunity/create
@@ -84,7 +84,7 @@ cd my-writing-demo
 node server.mjs
 ~~~
 
-The six allowlisted blocks are `writing-field`, `dialog`, `combobox`, `dropdown`, `drawer`, and `data-table`. Each is a complete Uyghur RTL HTML page with a local copy of the Uyghur UI v0.4.0 core modules, styles, font registration, licenses, and a local preview server. Edit the installed source files directly. These HTML blocks do not include React, npm dependencies, a package manager step, or remote registry loading.
+The six allowlisted blocks are `writing-field`, `dialog`, `combobox`, `dropdown`, `drawer`, and `data-table`. Each is a complete Uyghur RTL HTML page with a local copy of the Uyghur UI v0.4.1 core modules, styles, font registration, licenses, and a local preview server. Edit the installed source files directly. These HTML blocks do not include React, npm dependencies, a package manager step, or remote registry loading.
 
 UI snapshots are bundled JSON files in `registry/`, with `registry:block` items and SHA256 content hashes. The installer validates every file path, case-insensitive collision, parent/file conflict, and digest before creating a destination. Existing files and directories, parent symlinks, absolute output paths, and traversal are refused. It never executes installed code. The browser can request the externally registered ALKATIP Basma font when a generated page is opened; no font binary is bundled.
 

@@ -9,7 +9,7 @@ function syncMotion() {
   if (!toggle) return;
   toggle.disabled = media.matches;
   toggle.setAttribute('aria-pressed', String(stopped));
-  toggle.textContent = media.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'ھەرىكەتنى قوزغىتىش ▷' : 'ھەرىكەتنى توختىتىش Ⅱ';
+  toggle.textContent = media.matches ? 'ھەرىكەت ئازايتىلغان' : paused ? 'ھەرىكەتنى قوزغىتىش' : 'ھەرىكەتنى توختىتىش';
 }
 if (toggle) {
   toggle.hidden = false;
