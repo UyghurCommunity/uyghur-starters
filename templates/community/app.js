@@ -14,7 +14,7 @@ function render() {
       const url=new URL(entry.url);
       if (url.protocol === 'https:') { const link=el('a','مەنبە كودنى ئېچىش','text-link ext'); link.href=url.href; card.append(link); }
     } else {
-      const detail=el('details'); detail.append(el('summary','ئۈلگە ھەققىدە'),el('p',entry.details)); card.append(detail);
+      const detail=el('details'); const summary=el('summary'); summary.append(icon('chevron-down'),el('span','ئۈلگە ھەققىدە')); detail.append(summary,el('p',entry.details)); card.append(detail);
     }
     return card;
   }));
