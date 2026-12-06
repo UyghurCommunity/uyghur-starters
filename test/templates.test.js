@@ -36,6 +36,32 @@ for (const template of TEMPLATES) {
     assert.ok(!(await readdir(base)).some((name) => /\.(?:woff2?|ttf)$/.test(name)),'font binary bundled');
   });
 }
+const REPLACED_SYMBOLS=/[↗←→↓✧◇✳Ⅱ▷⧉✓☷⌕◌▱↔×]/u;
+for (const template of TEMPLATES) {
+  test(template + ' draws bundled Uyghur UI icons instead of symbol characters',async () => {
+    const base=path.join(root,'templates',template);
+    const read=(file) => readFile(path.join(base,file),'utf8');
+    const [html,app,ui,css,raw]=await Promise.all(['index.html','app.js','ui.js','style.css','data.json'].map(read));
+    for (const [file,source] of [['index.html',html],['app.js',app],['ui.js',ui],['style.css',css],['data.json',raw]]) assert.doesNotMatch(source,REPLACED_SYMBOLS,file);
+    const masks=new Map([...css.matchAll(/\.ic-([a-z0-9-]+)\{-webkit-mask-image:url\(assets\/icons\/([a-z0-9-]+)\.svg\);mask-image:url\(assets\/icons\/\2\.svg\)\}/g)].map((match) => [match[1],match[2]]));
+    for (const [name,file] of masks) assert.equal(name,file);
+    const files=(await readdir(path.join(base,'assets/icons'))).sort();
+    assert.ok(files.includes('LICENSE'),'icon license bundled');
+    assert.match(await read('assets/icons/LICENSE'),/MIT License[\s\S]*UyghurCommunity/);
+    for (const match of css.matchAll(/url\((assets\/icons\/[^)]+)\)/g)) assert.ok((await stat(path.join(base,match[1]))).isFile(),'missing ' + match[1]);
+    const used=new Set([...(html + app + ui).matchAll(/\bic-([a-z0-9-]+)/g),...app.matchAll(/icon\('([a-z0-9-]+)'\)/g),...ui.matchAll(/'(play|pause)'/g)].map((match) => match[1]));
+    const data=JSON.parse(raw);
+    for (const entry of Object.values(data).filter(Array.isArray).flat()) {
+      assert.equal(entry.symbol,undefined,'data uses icon names');
+      if (entry.icon !== undefined) { assert.match(entry.icon,/^[a-z][a-z0-9-]*$/); used.add(entry.icon); }
+    }
+    for (const name of used) assert.ok(masks.has(name),'missing CSS icon ' + name);
+    assert.deepEqual(files.filter((file) => file.endsWith('.svg')),[...new Set([...masks.values(),'external-link'])].sort().map((name) => name + '.svg'),'only used icons are bundled');
+    assert.match(css,/\.ext:after\{content:"";[^}]*external-link\.svg/);
+    for (const match of html.matchAll(/<a\b[^>]*href="https:[^"]*"[^>]*>/g)) assert.match(match[0],/class="[^"]*\bext\b/,'external link icon ' + match[0]);
+    assert.match(html,/id="motion-toggle"[^>]*>[^<]*<span class="ic ic-pause" aria-hidden="true"><\/span><\/button>/);
+  });
+}
 test('all sample content has explicit status and unique routable identifiers',async () => {
   for (const template of TEMPLATES) {
     const data=JSON.parse(await readFile(path.join(root,'templates',template,'data.json'),'utf8'));

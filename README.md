@@ -66,7 +66,7 @@ Success exits with 0; invalid arguments or a refused copy exit with 2. No existi
 
 ## Package availability
 
-The CLI package is [`@uyghurcommunity/create`](https://www.npmjs.com/package/@uyghurcommunity/create) v0.2.1 on npm:
+The CLI package is [`@uyghurcommunity/create`](https://www.npmjs.com/package/@uyghurcommunity/create) v0.2.2 on npm:
 
 ~~~sh
 npm install --global @uyghurcommunity/create

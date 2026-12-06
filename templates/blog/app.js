@@ -1,4 +1,4 @@
-import { el, normalize, announcement, loadData, showLoadError } from './ui.js';
+import { el, normalize, announcement, loadData, showLoadError, icon } from './ui.js';
 const grid = document.getElementById('post-grid');
 const search = document.getElementById('search');
 const filters = document.getElementById('category-filters');
@@ -8,9 +8,9 @@ function renderPosts() {
   const matches = posts.filter((post) => (category === 'all' || post.category === category) && normalize([post.title,post.excerpt,...post.body].join(' ')).includes(query));
   grid.replaceChildren(...matches.map((post) => {
     const card = el('article', undefined, 'card');
-    const art = el('div', post.symbol, 'card-art'); art.setAttribute('aria-hidden','true');
+    const art = el('div', undefined, 'card-art'); art.setAttribute('aria-hidden','true'); art.append(icon(post.icon));
     card.append(art,el('span',post.category,'tag'),el('h3',post.title),el('p',post.excerpt));
-    const link = el('a','داۋامىنى ئوقۇش ←','text-link'); link.href = '#post-' + post.id; link.setAttribute('aria-label',post.title + ' — داۋامىنى ئوقۇش');
+    const link = el('a','داۋامىنى ئوقۇش','text-link'); link.append(icon('arrow-left')); link.href = '#post-' + post.id; link.setAttribute('aria-label',post.title + ' — داۋامىنى ئوقۇش');
     card.append(link); return card;
   }));
   document.getElementById('empty').hidden = matches.length > 0;

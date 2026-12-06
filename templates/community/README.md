@@ -14,6 +14,8 @@ Requires Node.js 18+. Alternatively run npm start, or python3 -m http.server 417
 
 Edit data.json for content; index.html for the brand, introduction, links and metadata; style.css for colors and layout. app.js implements this template's features; ui.js provides shared local helpers and motion controls. Every file is contained in this folder, with no dependency on another site or template.
 
+Icons are outline SVGs from Uyghur UI (MIT, see assets/icons/LICENSE), copied into assets/icons/ and drawn as CSS masks in the current text colour: `<span class="ic ic-book" aria-hidden="true"></span>`. External links get their icon from the `ext` class. Cards name their icon in data.json (`"icon": "book"`): use the name of an SVG in assets/icons/. To use another icon, copy its SVG from Uyghur UI into assets/icons/ and add a matching `.ic-name` rule at the end of style.css.
+
 Features: ئىزدەشكە بولىدىغان مەنبە كاتالوگى ۋە ئېنىق بەلگىلەنگەن پائالىيەت ئۈلگىلىرى.
 
 Sample content is original, AI-assisted draft material, not expert-reviewed Uyghur prose. Replace it before publication. Portfolio projects are illustrative, and hello@example.com is a placeholder. Community event cards are unscheduled illustrations; public project source links are real.

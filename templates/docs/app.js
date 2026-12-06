@@ -1,4 +1,4 @@
-import { el, normalize, announcement, loadData, showLoadError } from './ui.js';
+import { el, normalize, announcement, loadData, showLoadError, icon } from './ui.js';
 const nav = document.getElementById('article-nav');
 const search = document.getElementById('search');
 let articles = [], active = 'welcome';
@@ -33,7 +33,7 @@ function showArticle(id, focus = false) {
     const anchor = el('a',section.title); anchor.href='#' + sectionId; toc.append(anchor);
     if (section.code) {
       const pre = el('pre',undefined,'code-block'); pre.lang='en'; pre.dir='ltr'; pre.append(el('code',section.code));
-      const copy = el('button','كودنى كۆچۈرۈش ⧉','copy-code'); copy.type='button';
+      const copy = el('button','كودنى كۆچۈرۈش','copy-code'); copy.append(icon('copy')); copy.type='button';
       copy.addEventListener('click',async () => {
         try { await navigator.clipboard.writeText(section.code); announcement('كود كۆچۈرۈلدى.'); }
         catch { announcement('ئاپتوماتىك كۆچۈرۈلمىدى؛ كودنى تاللاپ قولدا كۆچۈرۈڭ.'); }
